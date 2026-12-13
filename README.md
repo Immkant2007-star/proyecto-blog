@@ -93,3 +93,45 @@ erDiagram
 8. **Comentarios por usuario:** cuenta los comentarios de cada usuario, incluso de los que no han comentado.
 9. **Autores con más de un post:** `GROUP BY` con `HAVING COUNT > 1`.
 10. **Búsqueda por palabra en el título:** `LIKE` con comodines `%`.
+## Definición de tipos de cada tabla
+
+### usuarios
+| Campo | Tipo | Restricciones |
+|---|---|---|
+| id | INT | PK, AUTO_INCREMENT |
+| nombre | VARCHAR(80) | NOT NULL |
+| correo | VARCHAR(120) | NOT NULL, UNIQUE |
+| fecha_registro | DATE | NOT NULL |
+
+### categorias
+| Campo | Tipo | Restricciones |
+|---|---|---|
+| id | INT | PK, AUTO_INCREMENT |
+| nombre | VARCHAR(60) | NOT NULL, UNIQUE |
+
+### posts
+| Campo | Tipo | Restricciones |
+|---|---|---|
+| id | INT | PK, AUTO_INCREMENT |
+| titulo | VARCHAR(150) | NOT NULL |
+| contenido | TEXT | NOT NULL |
+| fecha | DATETIME | NOT NULL |
+| usuario_id | INT | NOT NULL, FK → usuarios(id), ON DELETE CASCADE |
+| categoria_id | INT | NOT NULL, FK → categorias(id) |
+
+### comentarios
+| Campo | Tipo | Restricciones |
+|---|---|---|
+| id | INT | PK, AUTO_INCREMENT |
+| texto | VARCHAR(500) | NOT NULL |
+| fecha | DATETIME | NOT NULL |
+| post_id | INT | NOT NULL, FK → posts(id), ON DELETE CASCADE |
+| usuario_id | INT | NOT NULL, FK → usuarios(id), ON DELETE CASCADE |
+
+### likes
+| Campo | Tipo | Restricciones |
+|---|---|---|
+| id | INT | PK, AUTO_INCREMENT |
+| post_id | INT | NOT NULL, FK → posts(id), ON DELETE CASCADE |
+| usuario_id | INT | NOT NULL, FK → usuarios(id), ON DELETE CASCADE |
+| (post_id, usuario_id) | | UNIQUE: un usuario no puede dar like dos veces al mismo post |
